@@ -73,7 +73,7 @@ OpenLogi にできて Options+ にできないこと：
 | 静的 RGB キーボード照明（HID++ `0x8070` / `0x8080`） | ✅（対応デバイス） |
 | アプリごとのプロファイルオーバーレイ（フォーカスで自動切替） | ✅ macOS + Windows、🟡 Linux（X11 / XWayland のみ） |
 | 設定ウィンドウ：ログイン時起動、更新、権限、言語、外観 | ✅ macOS + Linux + Windows |
-| Agent ステータスアイコン | ✅ macOS メニューバー + Windows トレイ；Linux には非該当 |
+| Agent ステータスアイコン | ✅ macOS メニューバー + Windows トレイ + Linux トレイ（`StatusNotifierItem`。GNOME では AppIndicator 拡張機能が必要） |
 | UI のローカライズ（20 言語：da、de、el、en、es、fi、fr、it、ja、ko、nb、nl、pl、pt-BR、pt-PT、ru、sv、zh-CN、zh-HK、zh-TW） | ✅ |
 | Linux パッケージング：udev ルール、systemd ユニット、`.deb` / `.rpm` / `.pkg.tar.zst` | ✅ Linux |
 | ジェスチャーボタンの方向別バインディング + ライブキャプチャ | ✅（デバイス機能に依存） |
@@ -137,7 +137,7 @@ systemctl --user enable --now openlogi-agent.service
 
 各リリースには署名済みポータブル `.zip` とユーザー単位の `.msi` インストーラー（x86_64 / arm64）が付属します。どちらも GUI（`OpenLogi.exe`）と、すべてのデバイス I/O を所有するバックグラウンド agent（`openlogi-agent.exe`）を同梱します。ポータブル zip では 2 ファイルを同じ場所に置いてください。そうしないと GUI は接続先を失います。
 
-Windows サポートは動作しており、有線キーボードと Unifying レシーバー接続のマウスを使い、MSI のインストール、インプレースアップグレード、アンインストールを含めて Windows 11 実機でエンドツーエンド検証済みです。macOS 版より新しいため、問題があれば[報告](https://github.com/AprilNEA/OpenLogi/issues)してください。agent はシステムトレイアイコン（メインウィンドウを表示 / 終了）を表示し、メインウィンドウを閉じてもアプリを開けます。Windows で無効にするには TOML の `[app_settings]` ブロックで `show_in_menu_bar = false` を設定し、agent を再起動してください。GUI の切り替えは現在 macOS 専用です。
+Windows サポートは動作しており、有線キーボードと Unifying レシーバー接続のマウスを使い、MSI のインストール、インプレースアップグレード、アンインストールを含めて Windows 11 実機でエンドツーエンド検証済みです。macOS 版より新しいため、問題があれば[報告](https://github.com/AprilNEA/OpenLogi/issues)してください。agent はシステムトレイアイコン（メインウィンドウを表示 / 終了）を表示し、メインウィンドウを閉じてもアプリを開けます。無効にするには、設定の **通知領域に表示** をオフにする（または TOML の `[app_settings]` ブロックで `show_in_menu_bar = false` を設定する）と、agent を再起動してください。
 
 ソースからのビルドは [DEVELOPMENT.md](DEVELOPMENT.md) を参照。
 

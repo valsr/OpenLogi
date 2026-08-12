@@ -73,7 +73,7 @@ Ce qu'OpenLogi fait et qu'Options+ ne fait pas :
 | Éclairage RGB statique des claviers (HID++ `0x8070` / `0x8080`) | ✅ (appareils compatibles) |
 | Surcouches de profil par application (bascule automatique au focus) | ✅ macOS + Windows, 🟡 Linux (X11 / XWayland uniquement) |
 | Fenêtre de réglages : lancement à la connexion, mises à jour, permissions, langue, apparence | ✅ macOS + Linux + Windows |
-| Icône d'état de l'agent | ✅ barre des menus macOS + zone de notification Windows ; sans objet sous Linux |
+| Icône d'état de l'agent | ✅ barre des menus macOS + zone de notification Windows + zone de notification Linux (`StatusNotifierItem` ; GNOME nécessite l'extension AppIndicator) |
 | Interface localisée (20 langues : da, de, el, en, es, fi, fr, it, ja, ko, nb, nl, pl, pt-BR, pt-PT, ru, sv, zh-CN, zh-HK, zh-TW) | ✅ |
 | Empaquetage Linux : règles udev, unité systemd, `.deb` / `.rpm` / `.pkg.tar.zst` | ✅ Linux |
 | Affectations par direction du bouton de gestes + capture en direct | ✅ (selon les capacités de l'appareil) |
@@ -137,7 +137,7 @@ Pour les installations manuelles / depuis les sources et les distributions sans 
 
 Des archives portables `.zip` signées et des installateurs `.msi` par utilisateur (x86_64 et arm64) accompagnent chaque release. Tous deux contiennent la GUI (`OpenLogi.exe`) et l'agent d'arrière-plan (`openlogi-agent.exe`), qui possède toutes les E/S des appareils. Avec le ZIP portable, gardez les deux fichiers côte à côte, sinon la GUI n'aura rien auquel se connecter.
 
-La prise en charge de Windows fonctionne et a été validée de bout en bout sur du matériel Windows 11 réel — un clavier filaire et une souris sur récepteur Unifying, y compris l'installation, la mise à niveau sur place et la désinstallation du MSI. Ce portage est plus récent que celui de macOS ; [signalez](https://github.com/AprilNEA/OpenLogi/issues) toute aspérité. L'agent affiche une icône dans la zone de notification (Afficher la fenêtre principale / Quitter), afin que l'application reste accessible après la fermeture de sa fenêtre principale. Pour la désactiver sous Windows, définissez `show_in_menu_bar = false` dans le bloc TOML `[app_settings]`, puis redémarrez l'agent ; l'option de la GUI est actuellement réservée à macOS.
+La prise en charge de Windows fonctionne et a été validée de bout en bout sur du matériel Windows 11 réel — un clavier filaire et une souris sur récepteur Unifying, y compris l'installation, la mise à niveau sur place et la désinstallation du MSI. Ce portage est plus récent que celui de macOS ; [signalez](https://github.com/AprilNEA/OpenLogi/issues) toute aspérité. L'agent affiche une icône dans la zone de notification (Afficher la fenêtre principale / Quitter), afin que l'application reste accessible après la fermeture de sa fenêtre principale. Pour la désactiver, décochez **Afficher dans la zone de notification** dans les réglages (ou définissez `show_in_menu_bar = false` dans le bloc TOML `[app_settings]`), puis redémarrez l'agent.
 
 Pour compiler depuis les sources, voir [DEVELOPMENT.md](DEVELOPMENT.md).
 

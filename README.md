@@ -88,7 +88,7 @@ Things OpenLogi does that Options+ won't:
 | Static RGB keyboard lighting (HID++ `0x8070` / `0x8080`) | ✅ (supported devices) |
 | Per-application profile overlays (auto-switch on app focus) | ✅ macOS + Windows, 🟡 Linux (X11 / XWayland only) |
 | Settings window: launch-at-login, updates, permissions, language, appearance | ✅ macOS + Linux + Windows |
-| Agent status icon | ✅ macOS menu bar + Windows tray; not applicable on Linux |
+| Agent status icon | ✅ macOS menu bar + Windows tray + Linux tray (`StatusNotifierItem`; GNOME needs the AppIndicator extension) |
 | Interface localization (20 languages: da, de, el, en, es, fi, fr, it, ja, ko, nb, nl, pl, pt-BR, pt-PT, ru, sv, zh-CN, zh-HK, zh-TW) | ✅ |
 | Linux packaging: udev rules, systemd unit, `.deb` / `.rpm` / `.pkg.tar.zst` | ✅ Linux |
 | Gesture-button per-direction bindings + live capture | ✅ (device capability dependent) |
@@ -155,6 +155,15 @@ enable the background agent for your user:
 systemctl --user enable --now openlogi-agent.service
 ```
 
+The agent then shows a tray icon (Show Main Window / Quit), so the app stays
+reachable after the main window is closed. It uses the freedesktop
+`StatusNotifierItem` protocol, which KDE Plasma, Xfce, Cinnamon, Budgie and
+the wlroots bars support out of the box; GNOME needs the
+[AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/).
+To disable the icon, turn off **Settings → General → Show in the notification
+area** (or set `show_in_menu_bar = false` in the TOML `[app_settings]` block)
+and restart the agent — the setting is read at agent startup.
+
 See [docs/INSTALL-linux.md](docs/INSTALL-linux.md) for manual / source installs
 and distros without systemd.
 
@@ -172,9 +181,9 @@ install, in-place upgrade, and uninstall of the MSI. It is newer than the
 macOS build, so if you hit a rough edge please
 [report it](https://github.com/AprilNEA/OpenLogi/issues). The agent shows a
 system-tray icon (Show Main Window / Quit) so the app stays reachable after
-the main window is closed. To disable it on Windows, set
-`show_in_menu_bar = false` in the TOML `[app_settings]` block and restart the
-agent; the GUI toggle is currently macOS-only.
+the main window is closed. To disable it, turn off **Settings → General → Show
+in the notification area** (or set `show_in_menu_bar = false` in the TOML
+`[app_settings]` block) and restart the agent.
 
 To build from source, see [DEVELOPMENT.md](docs/DEVELOPMENT.md).
 

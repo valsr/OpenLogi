@@ -73,7 +73,7 @@ OpenLogi 能做、而 Options+ 做不到的事：
 | 静态 RGB 键盘灯光（HID++ `0x8070` / `0x8080`） | ✅（受支持设备） |
 | 按应用的配置叠加层（应用获得焦点时自动切换） | ✅ macOS + Windows，🟡 Linux（仅 X11 / XWayland） |
 | 设置窗口：登录时启动、更新、权限、语言、外观 | ✅ macOS + Linux + Windows |
-| Agent 状态图标 | ✅ macOS 菜单栏 + Windows 系统托盘；不适用于 Linux |
+| Agent 状态图标 | ✅ macOS 菜单栏 + Windows 系统托盘 + Linux 系统托盘（`StatusNotifierItem`；GNOME 需要 AppIndicator 扩展） |
 | 界面本地化（20 种语言：da、de、el、en、es、fi、fr、it、ja、ko、nb、nl、pl、pt-BR、pt-PT、ru、sv、zh-CN、zh-HK、zh-TW） | ✅ |
 | Linux 打包：udev 规则、systemd 单元、`.deb` / `.rpm` / `.pkg.tar.zst` | ✅ Linux |
 | 手势键按方向绑定 + 实时捕获 | ✅（取决于设备能力） |
@@ -137,7 +137,7 @@ systemctl --user enable --now openlogi-agent.service
 
 每个 release 都附带签名的便携式 `.zip` 压缩包和按用户安装的 `.msi` 安装程序（x86_64 与 arm64）。两者均同时包含 GUI（`OpenLogi.exe`）和拥有全部设备 I/O 的后台 agent（`openlogi-agent.exe`）。使用便携式 zip 时，请把这两个文件放在同一目录，否则 GUI 将无法连接。
 
-Windows 支持可正常工作，并已在 Windows 11 实机上完成端到端验证：包括有线键盘、使用 Unifying 接收器的鼠标，以及 MSI 的安装、原位升级和卸载。它比 macOS 版本更新，如遇到粗糙之处，请[反馈问题](https://github.com/AprilNEA/OpenLogi/issues)。agent 会显示系统托盘图标（「显示主窗口」/「退出」），因此关闭主窗口后仍可打开应用。如需在 Windows 上禁用该图标，请在 TOML 的 `[app_settings]` 块中设置 `show_in_menu_bar = false`，然后重启 agent；GUI 开关目前仅适用于 macOS。
+Windows 支持可正常工作，并已在 Windows 11 实机上完成端到端验证：包括有线键盘、使用 Unifying 接收器的鼠标，以及 MSI 的安装、原位升级和卸载。它比 macOS 版本更新，如遇到粗糙之处，请[反馈问题](https://github.com/AprilNEA/OpenLogi/issues)。agent 会显示系统托盘图标（「显示主窗口」/「退出」），因此关闭主窗口后仍可打开应用。如需禁用该图标，请在设置中关闭 **在通知区域显示**（或在 TOML 的 `[app_settings]` 块中设置 `show_in_menu_bar = false`），然后重启 agent。
 
 从源码构建见 [DEVELOPMENT.md](DEVELOPMENT.md)。
 

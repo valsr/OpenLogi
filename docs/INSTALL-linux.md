@@ -122,6 +122,26 @@ Alternatively, toggle **Settings → General → Launch at login** in the GUI �
 writes the unit to `~/.config/systemd/user/openlogi-agent.service`
 automatically.
 
+## Tray icon
+
+Once the agent runs it places an icon in your panel with **Show Main Window**
+and **Quit OpenLogi** (left-clicking it also opens the window), so the app
+stays reachable after the GUI window is closed — the agent keeps remapping
+either way.
+
+The icon uses the freedesktop `StatusNotifierItem` protocol, which KDE Plasma,
+Xfce, Cinnamon, Budgie, and the wlroots panels (waybar, ironbar, …) support
+natively. GNOME has no built-in host: install the
+[AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/)
+and the icon appears — the agent keeps waiting for a panel and registers as
+soon as one shows up, no restart needed.
+
+To turn the icon off, use **Settings → General → Show in the notification
+area**, or set `show_in_menu_bar = false` in the `[app_settings]` block of
+`~/.config/openlogi/config.toml`. Either way the setting is read at agent
+startup, so restart it afterwards:
+`systemctl --user restart openlogi-agent.service`.
+
 ## Verify the installation
 
 ```sh
