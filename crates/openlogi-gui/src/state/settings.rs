@@ -32,10 +32,8 @@ impl AppState {
     /// main-thread hop from the agent's IPC reload). `ReloadConfig` keeps the
     /// agent's other config in sync meanwhile. No-op when unchanged.
     ///
-    /// The callers are the menu-bar / notification-area toggle in Settings,
-    /// shown only where there's a tray (macOS + Windows), so the setter is
-    /// gated the same way to stay dead-code-clean on Linux.
-    #[cfg(any(target_os = "macos", target_os = "windows"))]
+    /// The caller is the menu-bar / notification-area toggle in Settings,
+    /// which every platform shows now that Linux has a tray too.
     pub fn set_show_in_menu_bar(&mut self, enabled: bool) {
         if self.config.app_settings.show_in_menu_bar == enabled {
             return;

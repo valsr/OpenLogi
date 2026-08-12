@@ -43,11 +43,14 @@ pub(super) fn general_page(sensitivity_slider: Entity<SliderState>) -> SettingPa
             }),
         );
 
-    // The same `show_in_menu_bar` setting drives the macOS status item and
-    // the Windows notification-area icon (the agent honors it on both; next
-    // launch, see tray.rs / tray_windows.rs) — so both platforms get the
-    // switch, with platform-fitting wording. Linux has no tray; no switch.
-    #[cfg(any(target_os = "macos", target_os = "windows"))]
+    // The same `show_in_menu_bar` setting drives the macOS status item, the
+    // Windows notification-area icon, and the Linux StatusNotifierItem (the
+    // agent honors it on all three; next launch, see tray.rs /
+    // tray_windows.rs / tray_linux.rs) — so every platform gets the switch.
+    // The two non-macOS platforms share their wording: "notification area" is
+    // the freedesktop term as much as the Windows one, and a Linux-specific
+    // pair of msgids would have to be re-translated across all 20 locales to
+    // say the same thing.
     let group = group.item(
         SettingItem::new(
             if cfg!(target_os = "macos") {
