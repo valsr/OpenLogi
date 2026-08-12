@@ -2,7 +2,8 @@
 //!
 //! Owns the CGEventTap hook and the HID++ device path (gesture capture, DPI,
 //! SmartShift), serves the GUI over a Unix-socket tarpc IPC, reconciles its own
-//! launchd autostart, and (macOS) hosts the menu-bar status item. The async
+//! launchd autostart, and hosts the tray on every platform (macOS menu-bar
+//! item, Windows notification area, Linux `StatusNotifierItem`). The async
 //! core runs on a tokio runtime; on macOS the process main thread hosts the
 //! AppKit run loop the menu bar requires.
 
@@ -24,6 +25,8 @@ mod status_item;
 mod takeover;
 #[cfg(target_os = "macos")]
 mod tray;
+#[cfg(target_os = "linux")]
+mod tray_linux;
 #[cfg(target_os = "windows")]
 mod tray_windows;
 
@@ -95,7 +98,8 @@ fn main() {
     // macOS hosts the menu-bar item, which needs an NSApplication run loop on
     // the process main thread — so the async core (orchestrator, IPC, watchers,
     // hook) runs on the tokio runtime on a dedicated thread, and the main thread
-    // runs AppKit. Elsewhere there is no tray, so just block on the core.
+    // runs AppKit. Elsewhere the tray brings its own thread and the core keeps
+    // the main one.
     #[cfg(target_os = "macos")]
     {
         // Read the menu-bar preference before `config` moves into the core
@@ -118,6 +122,11 @@ fn main() {
         // (message pump included); the async core keeps the main thread.
         #[cfg(target_os = "windows")]
         tray_windows::spawn(config.app_settings.show_in_menu_bar);
+        // Linux hosts a StatusNotifierItem on ksni's own D-Bus thread. Bind the
+        // handle for the rest of `main` — the tray dies with it (see
+        // `tray_linux::install`).
+        #[cfg(target_os = "linux")]
+        let _tray = tray_linux::install(config.app_settings.show_in_menu_bar);
         runtime.block_on(run(config));
     }
 }

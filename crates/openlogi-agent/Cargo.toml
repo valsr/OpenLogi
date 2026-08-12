@@ -56,5 +56,28 @@ windows-sys = { workspace = true, features = [
     "Win32_UI_WindowsAndMessaging",
 ] }
 
+# Tray icon via the freedesktop StatusNotifierItem spec (tray_linux.rs). ksni
+# is a pure-Rust SNI + DBusMenu server on zbus — no GTK/libappindicator C
+# dependency, and zbus is already in the Linux graph (openlogi-hook,
+# openlogi-inject, gpui's ashpd).
+#
+# `default-features = false` + `async-io` is NOT cosmetic: ksni's default
+# feature turns on `zbus/tokio`, and zbus picks its I/O backend with
+# `#[cfg(feature = "tokio")]` — one crate enabling it flips *every* zbus user
+# in the workspace resolve, including the GUI, which drives ashpd/oo7 from
+# gpui's executor with no tokio runtime in sight. Keeping ksni on async-io
+# keeps zbus on the backend the rest of the graph already expects.
+#
+# `blocking` gives the tray its own thread instead of a place on the agent's
+# tokio runtime, mirroring how Windows hosts its icon on a dedicated thread.
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3.6", default-features = false, features = ["async-io", "blocking"] }
+# Decodes the embedded tray glyph into the ARGB32 pixmap SNI hosts expect.
+# Already in the graph (image 0.25 pulls the same 0.17 line).
+png = "0.17"
+# Types the two ways that decode can fail, so the glyph tests can assert on
+# which one they hit instead of on a bare `None`.
+thiserror = { workspace = true }
+
 [lints]
 workspace = true

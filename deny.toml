@@ -21,6 +21,9 @@ allow = [
     "Unicode-3.0",
     "MPL-2.0",
     "CC0-1.0",
+    # ksni (the Linux tray's StatusNotifierItem server). Public-domain
+    # dedication with a permissive fallback licence — no obligations.
+    "Unlicense",
 ]
 
 [bans]
